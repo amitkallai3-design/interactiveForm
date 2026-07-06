@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="utf-8">
+    <title>טופס אינטראקטיבי - השלב הבא</title>
+
+    <link href="styles/reset.css" rel="stylesheet">
+    <link href="styles/myStyle.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="container">
+
+    <main class="formPage">
+
+        <h1>בנו את המסלול שלכם</h1>
+
+        <p>מלאו שם, בחרו כיוון וסמנו מה חשוב לכם בדרך.</p>
+
+        <form>
+
+            <label for="userName">שם מלא</label>
+            <input type="text" id="userName" onkeyup="checkFormGame()">
+
+            <h2>מה הכיוון שמעניין אתכם?</h2>
+
+            <label>
+                <input type="radio" name="path" onclick="showImage()">
+                לימודים
+            </label>
+
+            <label>
+                <input type="radio" name="path" onclick="showImage()">
+                טיול בעולם
+            </label>
+
+            <label>
+                <input type="radio" name="path" onclick="showImage()">
+                עבודה בחו"ל
+            </label>
+
+            <h2>מה חשוב לכם בדרך?</h2>
+
+            <label>
+                <input type="checkbox" id="money" onclick="markImages()">
+                להרוויח כסף
+            </label>
+
+            <label>
+                <input type="checkbox" id="experience" onclick="markImages()">
+                לצבור ניסיון
+            </label>
+
+            <label>
+                <input type="checkbox" id="culture" onclick="markImages()">
+                להכיר תרבויות
+            </label>
+
+            <div id="imagesArea">
+
+                <img id="studyImg" src="images/study.jpg" alt="לימודים">
+                <img id="travelImg" src="images/travel.jpg" alt="טיול בעולם">
+                <img id="abroadImg" src="images/abroad.jpg" alt="עבודה בחול">
+
+            </div>
+
+            <input type="button"
+                   id="okButton"
+                   value="קבלו סיכום"
+                   onclick="showResult()"
+                   disabled>
+
+        </form>
+
+        <div id="resultBox"></div>
+
+    </main>
+
+</div>
+
+<script src="jScripts/JavaScript.js"></script>
+
+</body>
+</html>
