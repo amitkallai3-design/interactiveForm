@@ -1,85 +1,86 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he">
 <head>
+<!--    הגדרות בסיס של המסמך הכוללות שפה, קידוד, מידע על העמוד וקישור לקבצי העיצוב-->
     <meta charset="utf-8">
+    <meta name="description" content="אודות האתר השלב הבא" />
+    <meta name="keywords" content="אודות, השלב הבא, HIT" />
+    <meta name="author" content="נופר דגה ועמית קלאי" />
     <title>טופס אינטראקטיבי - השלב הבא</title>
-
     <link href="styles/reset.css" rel="stylesheet">
     <link href="styles/myStyle.css" rel="stylesheet">
 </head>
-
 <body>
-
 <div id="container">
-
     <main class="formPage">
-
+        <!-- כותרת ראשית והסבר קצר למשתמש על אופן השימוש בטופס -->
         <h1>בנו את המסלול שלכם</h1>
-
-        <p>מלאו שם, בחרו כיוון וסמנו מה חשוב לכם בדרך.</p>
+        <p>מלאו שם, בחרו כיוון וסמנו מה חשוב לכם בדרך. הבחירות שלכם ישפיעו על התמונות בטופס.</p>
 
         <form>
+<!--שדה להזנת שם המשתמש הבודקת בכל הקלדה האם מופעלת הפונקציה checkFormGame הבודקת האם ניתן להפעיל את כפתור הסיום-->
+            <label for="userName" class="mainLabel">שם מלא * שדה חובה</label>
+            <input type="text" id="userName" onkeyup="checkFormGame()" placeholder="הקלידו שם מלא">
 
-            <label for="userName">שם מלא</label>
-            <input type="text" id="userName" onkeyup="checkFormGame()">
-
-            <h2>מה הכיוון שמעניין אתכם?</h2>
-
-            <label>
-                <input type="radio" name="path" onclick="showImage()">
-                לימודים
-            </label>
-
-            <label>
-                <input type="radio" name="path" onclick="showImage()">
-                טיול בעולם
-            </label>
-
-            <label>
-                <input type="radio" name="path" onclick="showImage()">
-                עבודה בחו"ל
-            </label>
-
-            <h2>מה חשוב לכם בדרך?</h2>
-
-            <label>
-                <input type="checkbox" id="money" onclick="markImages()">
-                להרוויח כסף
-            </label>
-
-            <label>
-                <input type="checkbox" id="experience" onclick="markImages()">
-                לצבור ניסיון
-            </label>
-
-            <label>
-                <input type="checkbox" id="culture" onclick="markImages()">
-                להכיר תרבויות
-            </label>
-
-            <div id="imagesArea">
-
-                <img id="studyImg" src="images/study.jpg" alt="לימודים">
-                <img id="travelImg" src="images/travel.jpg" alt="טיול בעולם">
-                <img id="abroadImg" src="images/abroad.jpg" alt="עבודה בחול">
-
+            <h2> מה הכיוון שמעניין אתכם?</h2>
+            <p class="smallText">* שדה חובה 
+                <br>
+                בחירת כפתור רדיו תציג את התמונה המתאימה בלבד.</p>
+<!--אזור בחירת המסלול באמצעות כפתורי הרדיו בחירת אפשרות אחת מפעילה את פונקציית showPathImage המציגה את בחירת המסלול המתאימה.   -->
+            <div class="optionsBox">
+                <label><input type="radio" name="path" onclick="showPathImage()"> לימודים</label>
+                <label><input type="radio" name="path" onclick="showPathImage()"> טיול בעולם</label>
+                <label><input type="radio" name="path" onclick="showPathImage()"> עבודה בחו״ל</label>
             </div>
+<!--אזור המציג את תמונת המסלול שנבחר בתחילת העבודה כל התמונות מוסתרות ורק התמונה המתאימה מוצגת לאחר בחירת כפתור רדיו-->
+            <section class="imagesSection">
+                <h3>תמונת המסלול שבחרתם</h3>
+                <div id="pathImagesArea">
+                    <img id="studyImg" class="pathImage" src="images/study.jpg" alt="לימודים">
+                    <img id="travelImg" class="pathImage" src="images/travel.jpg" alt="טיול בעולם">
+                    <img id="abroadImg" class="pathImage" src="images/abroad.jpg" alt="עבודה בחול">
+                </div>
+            </section>
+<!--אזור בחירת העדפות באמצעות תיבת סימון, ניתן לבחור מספר אפשרויות במקביל , כל סימון מפכיל את הפונקציה markPerefernceImages המדגישה את תמונת ההעדפה המתאימה-->
+            <h2>מה חשוב לכם בדרך?</h2>
+            <p class="smallText">
+                * שדה חובה
+                <br>
+                תמונות ההעדפות מוצגות מראש בחצי שקיפות. סימון צ׳קבוקס ידגיש את התמונה המתאימה.</p>
 
-            <input type="button"
-                   id="okButton"
-                   value="קבלו סיכום"
-                   onclick="showResult()"
-                   disabled>
-
+            <div class="optionsBox">
+                <label><input type="checkbox" id="money" onclick="markPreferenceImages()"> להרוויח כסף</label>
+                <label><input type="checkbox" id="experience" onclick="markPreferenceImages()"> לצבור ניסיון</label>
+                <label><input type="checkbox" id="culture" onclick="markPreferenceImages()"> להכיר תרבויות</label>
+            </div>
+<!--אזור המציג את תמונות ההעדפות, התמונות מוצכות כברירת מחדל חצי שקופות וסימון התחיבה המתאימה מדגיש אותה באמצעות CSS  -->
+            <section class="imagesSection">
+                <h3>העדפות שחשובות לכם 
+                    <br>
+                *שדה חובה 
+                </h3>
+                <div id="preferenceImagesArea">
+                    <div class="imageCard">
+                        <img id="moneyImg" class="preferenceImage" src="images/money.png" alt="כסף">
+                        <span>כסף</span>
+                    </div>
+                    <div class="imageCard">
+                        <img id="experienceImg" class="preferenceImage" src="images/experience.png" alt="ניסיון">
+                        <span>ניסיון</span>
+                    </div>
+                    <div class="imageCard">
+                        <img id="cultureImg" class="preferenceImage" src="images/culture.png" alt="תרבויות">
+                        <span>תרבויות</span>
+                    </div>
+                </div>
+            </section>
+<!--  אזור שבו מוצגת הודעת הסיכום האישית לאחר לחיצה על כפתור הסיכום-->
+            <input type="button" id="okButton" value="קבלו סיכום" onclick="showResult()" disabled>
         </form>
 
         <div id="resultBox"></div>
-
     </main>
-
 </div>
-
 <script src="jScripts/JavaScript.js"></script>
-
 </body>
 </html>
